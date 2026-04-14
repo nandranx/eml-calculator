@@ -18,6 +18,9 @@
     .lede { font-size: 18px; line-height: 1.5; margin-bottom: 10px; }
     .hero-title { font-size: 38px; line-height: 1.05; margin-bottom: 10px; letter-spacing: -.03em; }
     .hero-subtitle { font-size: 20px; line-height: 1.45; color: #334155; max-width: 880px; }
+    .paper-link { margin-top: 10px; color: #475569; }
+    .paper-link a { color: #1d4ed8; text-decoration: none; }
+    .paper-link a:hover { text-decoration: underline; }
     .mini-guide { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
     .mini-guide div { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; font-size: 14px; color: #334155; }
     .chip-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
@@ -67,8 +70,9 @@
       <span class="chip">Many familiar functions</span>
       <span class="chip">Built from <code>eml(x, y) = exp(x) - ln(y)</code></span>
     </div>
-    <h1 class="hero-title">This paper claims one strange operator can rebuild a huge chunk of ordinary math.</h1>
+    <h1 class="hero-title">A single operator can generate many familiar functions.</h1>
     <p class="hero-subtitle">So instead of starting with separate rules for multiplication, powers, logs, and roots, the system starts with one primitive and recovers the rest. This page is designed to make that feel obvious, not abstract.</p>
+    <p class="paper-link">Paper: <a href="https://arxiv.org/abs/2603.21852" target="_blank" rel="noopener noreferrer"><em>All elementary functions from a single operator</em> (arXiv:2603.21852)</a></p>
     <div class="quick-proof"><strong>The mental model:</strong> each row translates a familiar operation into the paper’s language, then shows a worked example using the current sample inputs.</div>
     <div class="mini-guide">
       <div><strong>Standard</strong><br>The math expression you already know.</div>
@@ -98,7 +102,7 @@
   </div>
 
   <div class="card">
-    <h2>The 3 examples most people will “get” instantly</h2>
+    <h2>3 examples to help this click</h2>
     <p class="section-note">These are the three examples that make the core idea click fastest for most readers.</p>
     <div class="hero-strip" id="heroExamples"></div>
   </div>

@@ -2,6 +2,8 @@
 
 An interactive explainer for the paper **All elementary functions from a single operator**.
 
+Paper: https://arxiv.org/abs/2603.21852
+
 It shows how familiar operations such as multiplication, powers, roots, and logarithms can be reconstructed from the single primitive
 
 `eml(x, y) = exp(x) - ln(y)`
