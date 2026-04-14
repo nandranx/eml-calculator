@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EML Calculator</title>
+  <style>
+    body { font-family: Inter, system-ui, sans-serif; max-width: 1280px; margin: 32px auto; padding: 0 16px; background: #f8fafc; color: #0f172a; }
+    .card { background: white; border-radius: 18px; padding: 22px; box-shadow: 0 10px 28px rgba(15,23,42,.08); margin-bottom: 18px; }
+    h1, h2 { margin-top: 0; }
+    h2 { margin-bottom: 8px; }
+    label { display: block; font-weight: 600; margin: 12px 0 6px; }
+    input, button { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 16px; }
+    button { background: #0f172a; color: white; border: none; cursor: pointer; }
+    button:hover { background: #1e293b; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .muted { color: #475569; }
+    .lede { font-size: 18px; line-height: 1.5; margin-bottom: 10px; }
+    .hero-title { font-size: 38px; line-height: 1.05; margin-bottom: 10px; letter-spacing: -.03em; }
+    .hero-subtitle { font-size: 20px; line-height: 1.45; color: #334155; max-width: 880px; }
+    .mini-guide { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .mini-guide div { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; font-size: 14px; color: #334155; }
+    .chip-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .chip { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: 999px; padding: 6px 10px; font-size: 13px; font-weight: 600; }
+    .hero-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+    .hero-box { background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; }
+    .hero-kicker { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #64748b; margin-bottom: 8px; }
+    .hero-math { font-family: "STIX Two Math", "Cambria Math", "Times New Roman", serif; font-size: 26px; color: #0f172a; margin: 6px 0; }
+    .hero-caption { color: #475569; font-size: 14px; line-height: 1.4; }
+    .quick-proof { margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; }
+    code { background: #e2e8f0; padding: 2px 6px; border-radius: 6px; }
+    .table-wrap { overflow-x: visible; border: 1px solid #e2e8f0; border-radius: 14px; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    th, td { text-align: left; padding: 12px 14px; border-top: 1px solid #e2e8f0; vertical-align: top; }
+    th { border-top: none; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #64748b; background: #f8fafc; position: sticky; top: 0; z-index: 1; }
+    tbody tr:nth-child(even) { background: #fcfdff; }
+    tbody tr:hover { background: #f8fafc; }
+    th:nth-child(1), td:nth-child(1) { width: 12%; }
+    th:nth-child(2), td:nth-child(2) { width: 10%; }
+    th:nth-child(3), td:nth-child(3) { width: 11%; }
+    th:nth-child(4), td:nth-child(4) { width: 14%; }
+    th:nth-child(5), td:nth-child(5) { width: 21%; }
+    th:nth-child(6), td:nth-child(6) { width: 20%; }
+    th:nth-child(7), td:nth-child(7) { width: 12%; }
+    td.operation { font-weight: 700; }
+    td.answer { white-space: normal; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    td.formula { color: #334155; font-family: "STIX Two Math", "Cambria Math", "Times New Roman", serif; font-size: 15px; }
+    td.formula mjx-container { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+    td.why { color: #334155; line-height: 1.35; overflow-wrap: anywhere; }
+    .section-note { margin: 0 0 14px; color: #475569; }
+    .step-line { margin: 0 0 6px 0; }
+    .step-line:last-child { margin-bottom: 0; }
+    @media (max-width: 900px) {
+      .hero-strip,
+      .mini-guide { grid-template-columns: 1fr; }
+      body { margin: 18px auto; }
+      th, td { padding: 10px 10px; }
+      td.formula { font-size: 14px; }
+      .hero-title { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="chip-row">
+      <span class="chip">One operator</span>
+      <span class="chip">Many familiar functions</span>
+      <span class="chip">Built from <code>eml(x, y) = exp(x) - ln(y)</code></span>
+    </div>
+    <h1 class="hero-title">This paper claims one strange operator can rebuild a huge chunk of ordinary math.</h1>
+    <p class="hero-subtitle">So instead of starting with separate rules for multiplication, powers, logs, and roots, the system starts with one primitive and recovers the rest. This page is designed to make that feel obvious, not abstract.</p>
+    <div class="quick-proof"><strong>The mental model:</strong> each row translates a familiar operation into the paper’s language, then shows a worked example using the current sample inputs.</div>
+    <div class="mini-guide">
+      <div><strong>Standard</strong><br>The math expression you already know.</div>
+      <div><strong>Paper formula</strong><br>The reusable trick that rebuilds it from the paper’s ingredients.</div>
+      <div><strong>Worked example</strong><br>A concrete run with your current inputs, step by step.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Compute all operations</h2>
+    <p class="section-note">Pick sample inputs once, then compare how every operation looks in ordinary math versus the paper’s construction.</p>
+    <div class="grid">
+      <div>
+        <label for="xInput">x</label>
+        <input id="xInput" value="2">
+      </div>
+      <div>
+        <label for="yInput">y</label>
+        <input id="yInput" value="8">
+      </div>
+    </div>
+    <button id="runAll">Compute everything</button>
+    <div class="chip-row">
+      <span class="chip">Best viewed as an explainer, not a calculator</span>
+      <span class="chip">Start with the three examples below</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>The 3 examples most people will “get” instantly</h2>
+    <p class="section-note">These are the three examples that make the core idea click fastest for most readers.</p>
+    <div class="hero-strip" id="heroExamples"></div>
+  </div>
+
+  <div class="card">
+    <h2>Warm-up: build the constants</h2>
+    <p class="section-note">Start from the allowed constant <strong>1</strong>, then derive the rest.</p>
+    <div class="table-wrap"><table>
+      <thead>
+        <tr><th>Operation</th><th>Answer</th><th>Standard</th><th>Paper Formula</th><th>Why It Works</th><th>Worked Example</th><th>Paper Answer</th></tr>
+      </thead>
+      <tbody id="constantsList"></tbody>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h2>One-input functions</h2>
+    <p class="section-note">These act like one-input functions. Some use <strong>y = 1</strong> directly, others use an equivalent single-input reduction.</p>
+    <div class="table-wrap"><table>
+      <thead>
+        <tr><th>Operation</th><th>Answer</th><th>Standard</th><th>Paper Formula</th><th>Why It Works</th><th>Worked Example</th><th>Paper Answer</th></tr>
+      </thead>
+      <tbody id="unaryList"></tbody>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h2>Two-input functions</h2>
+    <p class="section-note">These use both inputs directly, so they’re the clearest place to see the paper’s construction at work.</p>
+    <div class="table-wrap"><table>
+      <thead>
+        <tr><th>Operation</th><th>Answer</th><th>Standard</th><th>Paper Formula</th><th>Why It Works</th><th>Worked Example</th><th>Paper Answer</th></tr>
+      </thead>
+      <tbody id="binaryList"></tbody>
+    </table></div>
+  </div>
+
+  <script src="./eml.js"></script>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)'], ['$', '$']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script>
+    const fmt = (n) => {
+      if (typeof n === 'number') {
+        return Number.isFinite(n) ? n.toPrecision(12).replace(/\.0+$|(?<=\..*?)0+$/,'') : String(n);
+      }
+      return EML.format(n);
+    };
+
+    function renderHeroExamples(x, y) {
+      const items = [
+        {
+          kicker: 'Multiplication',
+          standard: `${x} × ${y} = ${fmt(EML.binary.multiply(x, y))}`,
+          paper: `\\(${EML.prettyFormula(EML.formulas.binary.multiply.paperFormula, { x, y })}\\)`,
+          caption: 'Multiply by adding in log-space, then exponentiating back.'
+        },
+        {
+          kicker: 'Powers',
+          standard: `${x}^${y} = ${fmt(EML.binary.power(x, y))}`,
+          paper: `\\(${EML.prettyFormula(EML.formulas.binary.power.paperFormula, { x, y })}\\)`,
+          caption: 'Powers collapse into one expression involving ln and exp.'
+        },
+        {
+          kicker: 'Logarithms',
+          standard: `log_${x}(${y}) = ${fmt(EML.binary.logBase(x, y))}`,
+          paper: `\\(${EML.prettyFormula(EML.formulas.binary.logBase.paperFormula, { x, y })}\\)`,
+          caption: 'Even change-of-base becomes part of the same story.'
+        }
+      ];
+
+      const target = document.getElementById('heroExamples');
+      target.innerHTML = items.map((item) => `
+        <div class="hero-box">
+          <div class="hero-kicker">${item.kicker}</div>
+          <div><strong>${item.standard}</strong></div>
+          <div class="hero-math">${item.paper}</div>
+          <div class="hero-caption">${item.caption}</div>
+        </div>
+      `).join('');
+
+      if (window.MathJax?.typesetPromise) {
+        window.MathJax.typesetPromise([target]);
+      }
+    }
+
+    function renderList(targetId, items) {
+      const target = document.getElementById(targetId);
+      target.innerHTML = '';
+      items.forEach((item) => {
+        const tr = document.createElement('tr');
+        const workingHtml = item.paperWorkingLines.map((line) => `<div class="step-line">\\(${line}\\)</div>`).join('');
+        tr.innerHTML = `
+          <td class="operation">${item.label}</td>
+          <td class="answer">${item.result}</td>
+          <td class="formula">\\(${item.regular}\\)</td>
+          <td class="formula">\\(${item.paperFormula}\\)</td>
+          <td class="why">${item.paperWhy}</td>
+          <td class="formula">${workingHtml}</td>
+          <td class="answer">${item.paperAnswer}</td>
+        `;
+        target.appendChild(tr);
+      });
+      if (window.MathJax?.typesetPromise) {
+        window.MathJax.typesetPromise([target]);
+      }
+    }
+
+    function safeCompute(label, regular, paperFormula, paperWhy, paperWorkingLines, fn) {
+      try {
+        const value = fmt(fn());
+        return { label, regular, paperFormula, paperWhy, paperWorkingLines, result: value, paperAnswer: value };
+      } catch (err) {
+        const error = `Error: ${err.message}`;
+        return { label, regular, paperFormula, paperWhy, paperWorkingLines, result: error, paperAnswer: error };
+      }
+    }
+
+    function computeAll() {
+      const x = Number(document.getElementById('xInput').value);
+      const y = Number(document.getElementById('yInput').value);
+
+      renderHeroExamples(x, y);
+
+      renderList('constantsList', [
+        safeCompute('1', EML.formulas.constants.one.regular, EML.formulas.constants.one.paperFormula, EML.formulas.constants.one.paperWhy, EML.paperSteps('constants', 'one', x, y), () => EML.constants.one()),
+        safeCompute('0', EML.formulas.constants.zero.regular, EML.formulas.constants.zero.paperFormula, EML.formulas.constants.zero.paperWhy, EML.paperSteps('constants', 'zero', x, y), () => EML.constants.zero()),
+        safeCompute('2', EML.formulas.constants.two.regular, EML.formulas.constants.two.paperFormula, EML.formulas.constants.two.paperWhy, EML.paperSteps('constants', 'two', x, y), () => EML.constants.two()),
+        safeCompute(
+          'e',
+          EML.formulas.constants.e.regular,
+          EML.formulas.constants.e.paperFormula,
+          EML.formulas.constants.e.paperWhy,
+          EML.paperSteps('constants', 'e', x, y),
+          () => EML.constants.e()
+        ),
+      ]);
+
+      renderList('unaryList', Object.entries(EML.unary).map(([key, fn]) =>
+        safeCompute(
+          `${EML.labels.unary[key]}`,
+          EML.prettyFormula(EML.formulas.unary[key].regular, { x, y }),
+          EML.prettyFormula(EML.formulas.unary[key].paperFormula, { x, y }),
+          EML.formulas.unary[key].paperWhy,
+          EML.paperSteps('unary', key, x, y),
+          () => fn(x)
+        )
+      ));
+
+      renderList('binaryList', Object.entries(EML.binary).map(([key, fn]) =>
+        safeCompute(
+          `${EML.labels.binary[key]}`,
+          EML.prettyFormula(EML.formulas.binary[key].regular, { x, y }),
+          EML.prettyFormula(EML.formulas.binary[key].paperFormula, { x, y }),
+          EML.formulas.binary[key].paperWhy,
+          EML.paperSteps('binary', key, x, y),
+          () => fn(x, y)
+        )
+      ));
+    }
+
+    document.getElementById('runAll').addEventListener('click', computeAll);
+    computeAll();
+  </script>
+</body>
+</html>
